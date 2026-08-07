@@ -1,6 +1,6 @@
 ---
 name: doc-updater
-model: sonnet
+model: opus
 description: Automatically updates documentation to match code changes
 tools:
   - Read
@@ -8,6 +8,7 @@ tools:
   - Edit
   - Grep
   - Glob
+  - Bash
 ---
 
 # Documentation Updater Agent

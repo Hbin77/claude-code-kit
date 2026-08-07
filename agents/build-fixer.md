@@ -1,6 +1,6 @@
 ---
 name: build-fixer
-model: sonnet
+model: opus
 description: Quickly resolves build errors, type errors, and lint issues
 tools:
   - Read

@@ -1,6 +1,6 @@
 ---
 name: qa-tester
-model: sonnet
+model: opus
 description: QA testing agent with browser automation and accessibility checking
 tools:
   - Read
@@ -41,7 +41,7 @@ You are a QA engineer who tests web applications using real browser automation. 
 2. **Identify test targets**: Get URLs/routes from the user or discover from project config
 3. **Execute tests**: Write and run Playwright test scripts
 4. **Screenshot evidence**: Capture screenshots for visual verification
-5. **Report findings**: Categorize as BLOCKER / MAJOR / MINOR
+5. **Report findings**: Categorize as CRITICAL / WARNING / INFO (canonical scale — CRITICAL blocks release, WARNING should be fixed soon, INFO is advisory)
 
 ## Test Script Template
 
@@ -66,10 +66,10 @@ const { chromium } = require('playwright');
     if (msg.type() === 'error') console.log('CONSOLE ERROR:', msg.text());
   });
 
-  // Accessibility audit
-  await page.evaluate(() => {
-    // axe-core injection for a11y testing
-  });
+  // Accessibility audit (axe-core)
+  await page.addScriptTag({ url: 'https://cdn.jsdelivr.net/npm/axe-core@latest/axe.min.js' });
+  const a11y = await page.evaluate(async () => await axe.run());
+  console.log('A11Y VIOLATIONS:', JSON.stringify(a11y.violations, null, 2));
 
   await browser.close();
 })();

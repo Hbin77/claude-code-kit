@@ -5,11 +5,11 @@
 ### Upgrade your Claude Code into a full-stack development platform.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Agents](https://img.shields.io/badge/Agents-11-blueviolet)]()
-[![Commands](https://img.shields.io/badge/Commands-26-green)]()
-[![Skills](https://img.shields.io/badge/Skills-6-orange)]()
+[![Agents](https://img.shields.io/badge/Agents-12-blueviolet)]()
+[![Commands](https://img.shields.io/badge/Commands-28-green)]()
+[![Skills](https://img.shields.io/badge/Skills-7-orange)]()
 [![Hooks](https://img.shields.io/badge/Hooks-3-red)]()
-[![Rules](https://img.shields.io/badge/Rules-2-yellow)]()
+[![Rules](https://img.shields.io/badge/Rules-3-yellow)]()
 [![Stitch MCP](https://img.shields.io/badge/Stitch_MCP-Design_Phase-ff69b4)]()
 
 **커맨드 없이도** 작업 규모에 따라 자동으로 팀 에이전트가 협업합니다.
@@ -38,7 +38,7 @@
          │
   ┌──────┴──────┐
   │  Team Lead  │
-  │   (Opus)    │
+  │   (Fable)   │
   └──────┬──────┘
          │
     ┌────┴────┐ Phase 1: 분석 (병렬)
@@ -183,13 +183,13 @@ UI 작업을 위해 Stitch MCP를 연결하려면 위 [Stitch MCP Setup](#stitch
 
 <div align="center">
 
-### 11개의 전문 에이전트가 하나의 팀으로 작동합니다.
+### 12개의 전문 에이전트가 하나의 팀으로 작동합니다.
 
 </div>
 
 ```
                     ┌──────────────┐
-                    │  Team Lead   │  Opus - 조율, 위임, 종합 판단
+                    │  Team Lead   │  Fable - 조율, 위임, 종합 판단
                     │  (Coordinator)│
                     └──────┬───────┘
            ┌───────┬───────┼───────┬────────┐
@@ -197,33 +197,35 @@ UI 작업을 위해 Stitch MCP를 연결하려면 위 [Stitch MCP Setup](#stitch
       ┌────────┐┌──────┐┌──────┐┌──────┐┌────────┐
       │architect││planner││code- ││secur-││build-  │
       │        ││      ││review││ity-  ││fixer   │
-      │ Opus   ││ Opus ││ Opus ││review││ Sonnet │
-      └────────┘└──────┘└──────┘│ Opus │└────────┘
+      │ Fable  ││ Fable││ Fable││review││  Opus  │
+      └────────┘└──────┘└──────┘│ Fable│└────────┘
                                 └──────┘
            ┌───────┬───────┐
            ▼       ▼       ▼
       ┌────────┐┌──────┐┌────────┐┌────────┐┌────────┐
       │tdd-    ││doc-  ││refactor││refactor││qa-     │
       │guide   ││update││-cleaner││-analyst││tester  │
-      │ Sonnet ││Sonnet││ Sonnet ││  Opus  ││ Sonnet │
+      │  Opus  ││ Opus ││  Opus  ││ Fable  ││  Opus  │
       └────────┘└──────┘└────────┘└────────┘└────────┘
 ```
 
 | Agent | Model | Role |
 |:------|:-----:|:-----|
-| **team-lead** | **Opus** | Coordinator - delegates, reviews, makes final decisions |
-| `architect` | **Opus** | System architecture analysis & design |
-| `planner` | **Opus** | Implementation planning for complex features |
-| `code-reviewer` | **Opus** | Security, quality, performance review |
-| `security-reviewer` | **Opus** | OWASP-based vulnerability scanning |
-| `build-fixer` | Sonnet | Surgical build error resolution |
-| `tdd-guide` | Sonnet | Red-Green-Refactor TDD cycle |
-| `doc-updater` | Sonnet | Documentation sync with code changes |
-| `refactor-cleaner` | Sonnet | Dead code detection & removal |
-| `refactor-analyst` | **Opus** | Code smell detection & refactoring analysis |
-| `qa-tester` | Sonnet | Browser QA testing & accessibility audit (Playwright) |
+| **team-lead** | **Fable** | Coordinator - delegates, reviews, makes final decisions |
+| `architect` | **Fable** | System architecture analysis & design |
+| `planner` | **Fable** | Implementation planning for complex features |
+| `code-reviewer` | **Fable** | Security, quality, performance review |
+| `security-reviewer` | **Fable** | OWASP-based vulnerability scanning |
+| `refactor-analyst` | **Fable** | Code smell detection & refactoring analysis |
+| `pet-behavior-expert` | **Fable** | 반려동물 행동심리 자문 (C-BARQ, Feline Five 기반 도메인 전문가) |
+| `build-fixer` | Opus | Surgical build error resolution |
+| `tdd-guide` | Opus | Red-Green-Refactor TDD cycle |
+| `doc-updater` | Opus | Documentation sync with code changes |
+| `refactor-cleaner` | Opus | Dead code detection & removal |
+| `qa-tester` | Opus | Browser QA testing & accessibility audit (Playwright) |
 
-> **Opus** = deep analysis & judgment. **Sonnet** = fast execution.
+> **Fable** = deep analysis & judgment. **Opus** = fast execution.
+> 모델은 `fable`/`opus` **별칭**으로 지정되어 새 모델이 출시되면 자동으로 최신 버전을 사용합니다.
 
 ---
 
@@ -258,6 +260,8 @@ UI 작업을 위해 Stitch MCP를 연결하려면 위 [Stitch MCP Setup](#stitch
 | `/tdd <feature>` | Test-driven development |
 | `/explore` | Analyze project architecture |
 | `/design-setup` | Stitch MCP connection guide + design workflow setup |
+| `/design-system` | ui-ux-pro-max 기반 MASTER 디자인 시스템 생성 |
+| `/design-audit` | UX 가이드라인 기반 UI 코드 감사 (접근성/터치타겟/명암비) |
 | `/browse <url>` | Headless browser screenshot + console error check |
 | `/investigate <issue>` | Structured root cause analysis (5 Whys + reproduction) |
 | `/guard [scope]` | Safety guard mode (edit scope restriction + destructive op warnings) |
@@ -358,7 +362,7 @@ UI 작업을 위해 Stitch MCP를 연결하려면 위 [Stitch MCP Setup](#stitch
 | Hook | Trigger | What it does |
 |:-----|:--------|:-------------|
 | **Command Guard** | `PreToolUse(Bash)` | Blocks `rm -rf /`, force push to main, `DROP TABLE`, pipe-to-shell |
-| **Secret Filter** | `PostToolUse(Bash)` | Warns when API keys, tokens, or passwords appear in Bash output |
+| **Secret Filter** | `PostToolUse(*)` | Warns when API keys, tokens, or passwords appear in any tool output |
 | **Quality Reminder** | `PostToolUse(Edit\|Write)` | Reminds to run lint/typecheck after code changes |
 
 ---
@@ -369,6 +373,7 @@ UI 작업을 위해 Stitch MCP를 연결하려면 위 [Stitch MCP Setup](#stitch
 |:--------|:------|
 | Agent Teams | Enabled |
 | Tool Search | Enabled |
+| Model Strategy | `fable`/`opus` 별칭 사용 — 신모델 출시 시 자동 최신화 |
 | Stitch MCP | User-connected (API Key) |
 | Auto-allow | `git`, `npm`, `docker`, `gh`, `python`, `go`, `cargo`, and more |
 | Auto-deny | `rm -rf /`, force push to main/master, `npm publish`, `DROP DATABASE` |
@@ -379,25 +384,28 @@ UI 작업을 위해 Stitch MCP를 연결하려면 위 [Stitch MCP Setup](#stitch
 
 ```
 claude-code-kit/
-├── agents/                    # 11 specialized agent definitions
-│   ├── team-lead.md           #   Team coordinator (Opus)
-│   ├── architect.md           #   Architecture analysis (Opus)
-│   ├── planner.md             #   Implementation planning (Opus)
-│   ├── code-reviewer.md       #   Code review (Opus)
-│   ├── security-reviewer.md   #   Security audit (Opus)
-│   ├── build-fixer.md         #   Build error fix (Sonnet)
-│   ├── tdd-guide.md           #   TDD guide (Sonnet)
-│   ├── doc-updater.md         #   Doc sync (Sonnet)
-│   ├── refactor-cleaner.md    #   Dead code removal (Sonnet)
-│   ├── refactor-analyst.md    #   Code smell analysis (Opus)
-│   └── qa-tester.md           #   Browser QA testing (Sonnet)
-├── commands/                  # 26 slash commands + 6 skills
+├── agents/                    # 12 specialized agent definitions
+│   ├── team-lead.md           #   Team coordinator (Fable)
+│   ├── architect.md           #   Architecture analysis (Fable)
+│   ├── planner.md             #   Implementation planning (Fable)
+│   ├── code-reviewer.md       #   Code review (Fable)
+│   ├── security-reviewer.md   #   Security audit (Fable)
+│   ├── refactor-analyst.md    #   Code smell analysis (Fable)
+│   ├── pet-behavior-expert.md #   Pet behavior consulting (Fable)
+│   ├── build-fixer.md         #   Build error fix (Opus)
+│   ├── tdd-guide.md           #   TDD guide (Opus)
+│   ├── doc-updater.md         #   Doc sync (Opus)
+│   ├── refactor-cleaner.md    #   Dead code removal (Opus)
+│   └── qa-tester.md           #   Browser QA testing (Opus)
+├── commands/                  # 28 slash commands + 6 skills
 │   ├── team-dev.md            #   /team-dev  (team pipeline)
 │   ├── team-ship.md           #   /team-ship (team + PR)
 │   ├── team-review.md         #   /team-review (3-agent review)
 │   ├── dev.md                 #   /dev  (solo pipeline)
 │   ├── ship.md                #   /ship (solo + PR)
 │   ├── design-setup.md        #   /design-setup (Stitch MCP guide)
+│   ├── design-system.md       #   /design-system (MASTER design system)
+│   ├── design-audit.md        #   /design-audit (UX guideline audit)
 │   ├── refactor.md            #   /refactor (full refactoring pipeline)
 │   ├── qa.md                  #   /qa (browser QA pipeline)
 │   ├── investigate.md         #   /investigate (root cause analysis)
@@ -410,13 +418,16 @@ claude-code-kit/
 │   ├── dependency-upgrade/    # skill
 │   ├── extract-errors/        # skill
 │   └── summarize/             # skill
+├── skills/                    # standalone skills
+│   └── ui-ux-pro-max/         #   AI design intelligence (49 industries, 40 styles)
 ├── hooks/                     # 3 auto-protection hooks
 │   ├── remote-command-guard.sh
 │   ├── secret-filter.sh
 │   └── quality-reminder.sh
-├── rules/                     # 2 auto-loaded rules
+├── rules/                     # 3 auto-loaded rules
 │   ├── workflow.md            #   Auto team scaling + Stitch design phase
-│   └── quality.md             #   Code quality standards
+│   ├── quality.md             #   Code quality standards
+│   └── git-flow.md            #   Git Flow branching strategy
 ├── settings.json              # Permissions, hooks, env config
 ├── install.sh                 # One-click installer
 ├── uninstall.sh               # Clean removal

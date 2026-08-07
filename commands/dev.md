@@ -2,8 +2,8 @@ You are executing a full development pipeline. Follow every step in order automa
 
 Task: $ARGUMENTS
 
-> **When to use**: Complex multi-file tasks requiring parallel agents (architect + reviewers).
-> For simple tasks without agent delegation, use `/auto` instead.
+> **When to use**: The default full pipeline for a single feature (understand → plan → implement → verify → review).
+> Use `/orchestrate` only when the task naturally decomposes into 3+ independent parallel subtasks; use `/team-dev` when persistent coordination/task-board tracking across agents is needed; for simple tasks without agent delegation, use `/auto`.
 
 ## Pipeline
 
@@ -24,8 +24,17 @@ Based on Phase 1 results:
   Launch parallel agents with `isolation: "worktree"` for each independent component
 - If changes are interdependent:
   Implement sequentially, starting with the foundation (types/interfaces → logic → UI)
+- **If not a git repository**: skip worktree isolation and implement sequentially in place.
 
-### Phase 4: Verify (PARALLEL)
+### Phase 4: Integrate
+If worktrees were used:
+1. Review each worktree's changes
+2. Merge each worktree branch back into the working branch (or apply the worktree diffs)
+3. Resolve any conflicts
+
+Only after integration is complete does the verify step run against the combined code.
+
+### Phase 5: Verify (PARALLEL)
 Launch these checks simultaneously in a single message:
 - `Bash`: Run build
 - `Bash`: Run lint/type-check
@@ -33,14 +42,14 @@ Launch these checks simultaneously in a single message:
 
 If any fails, fix and re-verify automatically (up to 3 attempts).
 
-### Phase 5: Review (PARALLEL)
+### Phase 6: Review (PARALLEL)
 Launch two review agents simultaneously:
 - **code-reviewer agent**: Quality, maintainability, performance check
 - **security-reviewer agent**: Security vulnerability scan
 
 Collect both results, fix any CRITICAL or WARNING findings.
 
-### Phase 6: Finalize
+### Phase 7: Finalize
 Summarize:
 - Files changed/created
 - Key decisions made

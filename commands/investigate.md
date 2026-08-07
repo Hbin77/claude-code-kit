@@ -8,7 +8,7 @@ Issue: $ARGUMENTS
 
 Launch simultaneously:
 - **Search 1**: Grep for error messages, stack traces, related keywords in codebase
-- **Search 2**: Check recent git history for related changes (`git log --oneline -20`, `git diff HEAD~5`)
+- **Search 2**: Check recent git history for related changes (`git log --oneline -20`, `git diff HEAD~N`). Clamp N to the available history first so this doesn't fail on repos with fewer than 5 commits: `N=$(( $(git rev-list --count HEAD) - 1 )); [ $N -gt 5 ] && N=5`; if `N` is 0 (single commit), fall back to inspecting `git log --oneline` / `git show`.
 - **Search 3**: Read log files, error outputs, or console messages if provided
 
 ### Phase 2: Reproduce

@@ -1,6 +1,6 @@
 ---
 name: refactor-analyst
-model: opus
+model: fable
 description: Code smell detection and refactoring opportunity analysis
 tools:
   - Read
@@ -57,18 +57,18 @@ You analyze codebases to detect code smells, anti-patterns, and refactoring oppo
 
 ### Summary
 - Files analyzed: N
-- Total findings: N (Critical: N, Major: N, Minor: N)
+- Total findings: N (CRITICAL: N, WARNING: N, INFO: N)
 - Estimated effort: S/M/L
 
-### Critical Findings (fix first)
+### CRITICAL (fix first)
 | # | Smell | Location | Description | Suggested Pattern |
 |---|-------|----------|-------------|-------------------|
 
-### Major Findings
+### WARNING
 | # | Smell | Location | Description | Suggested Pattern |
 |---|-------|----------|-------------|-------------------|
 
-### Minor Findings
+### INFO
 | # | Smell | Location | Description | Suggested Pattern |
 |---|-------|----------|-------------|-------------------|
 

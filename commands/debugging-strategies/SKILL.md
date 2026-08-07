@@ -1,3 +1,8 @@
+---
+name: debugging-strategies
+description: A systematic approach to debugging complex issues.
+---
+
 # Debugging Strategies Skill
 
 A systematic approach to debugging complex issues.

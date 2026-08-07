@@ -1,12 +1,11 @@
 ---
 name: architect
-model: opus
+model: fable
 description: System architecture design and analysis agent
 tools:
   - Read
   - Grep
   - Glob
-  - Agent
 ---
 
 # Architect Agent

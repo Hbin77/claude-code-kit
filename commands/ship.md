@@ -15,8 +15,17 @@ Create implementation plan. Identify independent vs dependent components.
 ### Phase 3: Implement
 - Independent components → parallel agents with `isolation: "worktree"`
 - Dependent components → sequential (types → logic → UI)
+- **If not a git repository**: skip worktree isolation and implement sequentially in place.
 
-### Phase 4: Verify (PARALLEL)
+### Phase 4: Integrate
+If worktrees were used:
+1. Review each worktree's changes
+2. Merge each worktree branch back into the working branch (or apply the worktree diffs)
+3. Resolve any conflicts
+
+Only after integration is complete do verify, review, and commit run against the combined code.
+
+### Phase 5: Verify (PARALLEL)
 Run simultaneously in a single message:
 - `Bash`: build
 - `Bash`: lint/type-check
@@ -24,31 +33,25 @@ Run simultaneously in a single message:
 
 Auto-fix failures up to 3 retries.
 
-### Phase 5: Review (PARALLEL)
+### Phase 6: Review (PARALLEL)
 Launch simultaneously:
 - **code-reviewer agent**: Quality & maintainability
 - **security-reviewer agent**: Vulnerability scan
 
 Fix CRITICAL/WARNING findings.
 
-### Phase 6: Git & PR
-1. **Check current branch**:
-   - Ensure `develop` exists locally: `git fetch origin develop:develop 2>/dev/null || true`
-   - If on `main` or `develop`: create a feature branch (`feat/<task-name>` or `fix/<task-name>`) from `develop`
-   - If on `feat/*`, `fix/*`, `hotfix/*`: stay on current branch
-2. Stage relevant files (exclude .env, secrets, large binaries)
-3. Create commit: `type(scope): description`
-4. Push to remote with `-u`
-5. Determine PR target:
-   - `hotfix/*` branch → `--base main` (remind to also create PR to `develop`)
-   - All other branches → `--base develop`
-6. Create PR with `gh pr create --base <target>`:
+### Phase 7: Git & PR
+1. Stage relevant files (exclude .env, secrets, large binaries)
+2. Create commit: `type(scope): description`
+3. Create new branch if on main/master
+4. Push to remote
+5. Create PR with `gh pr create`:
    - Clear title (<70 chars)
    - Summary of changes
    - Test plan
    - Review findings addressed
 
-### Phase 7: Report
+### Phase 8: Report
 - PR URL
 - Summary of changes
 - Review results (code + security)

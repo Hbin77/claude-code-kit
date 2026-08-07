@@ -1,6 +1,6 @@
 ---
 name: tdd-guide
-model: sonnet
+model: opus
 description: Test-driven development guide - writes tests first, then implementation
 tools:
   - Read

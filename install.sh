@@ -25,7 +25,7 @@ if [ -d "$CLAUDE_DIR" ]; then
   BACKUP_DIR="$CLAUDE_DIR/backups/pre-kit-$(date +%Y%m%d-%H%M%S)"
   echo "[1/6] Backing up existing config to $BACKUP_DIR"
   mkdir -p "$BACKUP_DIR"
-  for dir in agents commands hooks rules; do
+  for dir in agents commands hooks rules skills; do
     if [ -d "$CLAUDE_DIR/$dir" ] || [ -L "$CLAUDE_DIR/$dir" ]; then
       cp -rL "$CLAUDE_DIR/$dir" "$BACKUP_DIR/" 2>/dev/null || true
     fi
@@ -37,7 +37,7 @@ fi
 
 # Remove existing symlinks or directories
 echo "[2/6] Preparing directories..."
-for dir in agents commands hooks rules; do
+for dir in agents commands hooks rules skills; do
   if [ -L "$CLAUDE_DIR/$dir" ]; then
     rm "$CLAUDE_DIR/$dir"
   elif [ -d "$CLAUDE_DIR/$dir" ]; then
@@ -48,7 +48,7 @@ done
 
 # Create symlinks (or copy on WSL/Windows filesystem)
 echo "[3/6] Installing components..."
-for dir in agents commands hooks rules; do
+for dir in agents commands hooks rules skills; do
   if [ -d "$CLAUDE_DIR/$dir" ]; then
     # Directory exists - copy files into it
     cp -r "$SCRIPT_DIR/$dir/"* "$CLAUDE_DIR/$dir/" 2>/dev/null || true

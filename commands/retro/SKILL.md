@@ -1,3 +1,8 @@
+---
+name: retro
+description: Run a sprint/session retrospective to capture what worked, what didn't, and what to improve.
+---
+
 # Retrospective Skill
 
 Run a sprint/session retrospective to capture what worked, what didn't, and what to improve.
@@ -12,7 +17,7 @@ Run a sprint/session retrospective to capture what worked, what didn't, and what
 
 1. **Gather Data**: Review what happened in this session/sprint
    - Read recent git log: `git log --oneline -20`
-   - Check files changed: `git diff --stat HEAD~N`
+   - Check files changed: `git diff --stat HEAD~N` — clamp N to the available history first so this doesn't fail on repos with fewer than N commits: `N=$(( $(git rev-list --count HEAD) - 1 )); [ $N -gt 5 ] && N=5`; if `N` is 0 (single commit), fall back to `git log --oneline` / `git show --stat`.
    - Review any error logs or failed attempts
 
 2. **Classify Events**: Sort into categories

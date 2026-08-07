@@ -1,3 +1,8 @@
+---
+name: summarize
+description: Generate concise summaries of code, PRs, files, or sessions.
+---
+
 # Summarize Skill
 
 Generate concise summaries of code, PRs, files, or sessions.

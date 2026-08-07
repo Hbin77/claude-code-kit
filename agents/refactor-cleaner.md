@@ -1,6 +1,6 @@
 ---
 name: refactor-cleaner
-model: sonnet
+model: opus
 description: Dead code removal and codebase cleanup
 tools:
   - Read

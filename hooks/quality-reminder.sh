@@ -3,15 +3,20 @@
 # Trigger: PostToolUse (Edit, Write)
 
 INPUT=$(cat)
-TOOL=$(echo "$INPUT" | jq -r '.tool_name // empty')
-FILE=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
+
+if ! command -v jq &>/dev/null; then
+  exit 0
+fi
+
+TOOL=$(echo "$INPUT" | jq -r '.tool_name // empty' 2>/dev/null)
+FILE=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty' 2>/dev/null)
 
 if [ -z "$FILE" ]; then
   exit 0
 fi
 
 # Debounce: suppress if reminded within last 30 seconds
-DEBOUNCE_FILE="/tmp/.claude-quality-reminder-last"
+DEBOUNCE_FILE="$HOME/.claude/.quality-reminder-last"
 if [ -f "$DEBOUNCE_FILE" ]; then
   LAST=$(cat "$DEBOUNCE_FILE")
   NOW=$(date +%s)

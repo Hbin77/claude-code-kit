@@ -1,6 +1,6 @@
 ---
 name: planner
-model: opus
+model: fable
 description: Implementation planning for complex features
 tools:
   - Read

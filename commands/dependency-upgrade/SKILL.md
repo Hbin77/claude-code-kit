@@ -1,3 +1,8 @@
+---
+name: dependency-upgrade
+description: Safely upgrade project dependencies with minimal risk.
+---
+
 # Dependency Upgrade Skill
 
 Safely upgrade project dependencies with minimal risk.

@@ -2,6 +2,9 @@ You are the Team Lead. Execute this task by coordinating your team of specialize
 
 Task: $ARGUMENTS
 
+> **When to use**: When persistent coordination/task-board tracking across agents is needed.
+> For the default full pipeline on a single feature use `/dev`; when the task naturally decomposes into 3+ independent parallel subtasks use `/orchestrate`.
+
 ## Execution Protocol
 
 ### Phase 1: Analysis (PARALLEL)

@@ -1,5 +1,8 @@
 Orchestrate a complex task by decomposing it into parallel subtasks: $ARGUMENTS
 
+> **When to use**: Only when the task naturally decomposes into 3+ independent parallel subtasks.
+> For the default full pipeline on a single feature use `/dev`; when persistent coordination/task-board tracking across agents is needed use `/team-dev`.
+
 ## Process
 
 ### Step 1: Decompose

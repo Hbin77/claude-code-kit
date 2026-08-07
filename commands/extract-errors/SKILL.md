@@ -1,3 +1,8 @@
+---
+name: extract-errors
+description: Parse and analyze error logs, stack traces, and build output to identify and fix issues.
+---
+
 # Extract Errors Skill
 
 Parse and analyze error logs, stack traces, and build output to identify and fix issues.

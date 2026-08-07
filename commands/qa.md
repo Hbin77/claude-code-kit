@@ -7,7 +7,14 @@ Target: $ARGUMENTS
 ### Phase 1: Environment Setup
 
 1. Check if Playwright is installed: `npx playwright --version`
-2. If not installed: `npm init -y && npm install playwright && npx playwright install chromium`
+2. If not installed:
+   - **If the target is already a Node project with `playwright` in devDependencies**: install in place (`npm install && npx playwright install chromium`).
+   - **Otherwise** (non-Node repo, or Playwright absent): install into a scratch directory to avoid polluting the target project — never run `npm init` inside it. For example:
+     ```bash
+     mkdir -p ~/.cache/claude-qa-playwright
+     ( cd ~/.cache/claude-qa-playwright && npm install playwright && npx playwright install chromium )
+     ```
+     Then invoke Playwright via that path (e.g. `NODE_PATH=~/.cache/claude-qa-playwright/node_modules node script.js`, or run the script from within that directory).
 3. Identify test target:
    - If URL provided in $ARGUMENTS → use directly
    - If no URL → check for dev server config (`package.json` scripts, `.env`) and start it

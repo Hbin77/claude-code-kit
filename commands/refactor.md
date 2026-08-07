@@ -57,7 +57,9 @@ Run in ONE message:
 - Full test suite
 - Compare test count: baseline vs current (must be equal or greater)
 
-If any step fails, spawn `build-fixer` agent.
+Distinguish the failure cause:
+- **Breakage caused by a refactoring step** (a step that was green before now fails) → revert that step immediately. Never fix forward.
+- **Pre-existing failures, or environment/build issues unrelated to the refactor** (e.g. broken baseline, missing dependency, tooling error) → spawn `build-fixer` agent.
 
 ### Phase 6: Review
 
@@ -99,7 +101,7 @@ Build: PASS | Lint: PASS | Tests: X/Y PASS
 - NEVER change behavior. Refactoring = same behavior, better structure.
 - ONE pattern per commit. Easy to revert if something breaks.
 - TEST FIRST. No refactoring without a green test baseline.
-- If a refactoring breaks tests, revert immediately — don't fix forward.
+- If a refactoring step breaks a previously-green test, revert that step immediately — don't fix forward. (Pre-existing failures or unrelated build/environment issues are the exception: hand those to `build-fixer`.)
 - Don't refactor code you don't understand. Read it first.
 - Preserve public API unless user explicitly approves breaking changes.
 - Track progress with TaskCreate/TaskUpdate for 4+ step refactorings.

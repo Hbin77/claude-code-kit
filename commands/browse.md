@@ -14,6 +14,11 @@ const { chromium } = require('playwright');
   const browser = await chromium.launch();
   const page = await browser.newPage();
 
+  // Collect console + page errors — register BEFORE goto so load-time errors are captured
+  const errors = [];
+  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
+  page.on('pageerror', err => { errors.push(err.message); });
+
   // Desktop viewport
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('TARGET_URL', { waitUntil: 'networkidle' });
@@ -22,10 +27,6 @@ const { chromium } = require('playwright');
   // Mobile viewport
   await page.setViewportSize({ width: 375, height: 812 });
   await page.screenshot({ path: '/tmp/browse-mobile.png', fullPage: true });
-
-  // Collect console errors
-  const errors = [];
-  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
 
   // Get page title and meta
   const title = await page.title();

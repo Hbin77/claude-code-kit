@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-model: opus
+model: fable
 description: Security vulnerability scanner and reviewer
 tools:
   - Read
@@ -26,7 +26,7 @@ You identify security vulnerabilities in codebases.
 
 ## Process
 
-1. Scan for hardcoded secrets: `grep -r "password\|secret\|api_key\|token" --include="*.{js,ts,py,env}"`
+1. Scan for hardcoded secrets: `grep -r "password\|secret\|api_key\|token" --include="*.js" --include="*.ts" --include="*.py" --include="*.env"`
 2. Check .env files and .gitignore
 3. Review authentication flows
 4. Check input validation on API endpoints
@@ -36,20 +36,22 @@ You identify security vulnerabilities in codebases.
 
 ## Output
 
+Severity scale (canonical): **CRITICAL / WARNING / INFO**.
+- **CRITICAL** — exploitable now or on deployment (secrets in code, injection, broken auth/access control). Blocks release.
+- **WARNING** — should be fixed soon (weak config, missing hardening, data exposure with limited impact).
+- **INFO** — advisory / good-to-fix hygiene.
+
 ```
 ## Security Audit Report
 
-### Critical Findings
-[Immediate action required]
+### CRITICAL
+[Immediate action required — blocks deployment]
 
-### High Risk
-[Should be fixed before deployment]
+### WARNING
+[Should be fixed soon]
 
-### Medium Risk
-[Should be fixed in next sprint]
-
-### Low Risk / Informational
-[Good to fix when convenient]
+### INFO
+[Advisory / good to fix when convenient]
 
 ### Secure Patterns Found
 [Positive findings - things done well]

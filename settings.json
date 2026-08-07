@@ -1,7 +1,8 @@
 {
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "ENABLE_TOOL_SEARCH": "1"
+    "ENABLE_TOOL_SEARCH": "1",
+    "MCP_TIMEOUT": "120000"
   },
   "permissions": {
     "allow": [
@@ -48,18 +49,34 @@
       "TaskUpdate",
       "TaskGet",
       "TaskList",
-      "TaskOutput",
-      "TeamCreate"
+      "TaskStop"
     ],
     "deny": [
-      "Bash(rm -rf /)*",
-      "Bash(rm -rf ~)*",
-      "Bash(*--force*main)*",
-      "Bash(*--force*master)*",
-      "Bash(npm publish)*",
-      "Bash(*DROP DATABASE*)*",
-      "Bash(*DROP TABLE*)*",
-      "Bash(eval *)*"
+      "Bash(rm -rf /)",
+      "Bash(rm -fr /)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf ~/)",
+      "Bash(rm -rf $HOME)",
+      "Bash(sudo rm *)",
+      "Bash(sudo dd *)",
+      "Bash(*sudo rm -rf /*)",
+      "Bash(mkfs*)",
+      "Bash(git push*--force*main*)",
+      "Bash(git push*main*--force*)",
+      "Bash(git push*--force*master*)",
+      "Bash(git push*master*--force*)",
+      "Bash(git push*--force*develop*)",
+      "Bash(git push*develop*--force*)",
+      "Bash(git push -f*main*)",
+      "Bash(git push -f*master*)",
+      "Bash(git push -f*develop*)",
+      "Bash(git push*+main*)",
+      "Bash(git push*+master*)",
+      "Bash(git push*+develop*)",
+      "Bash(npm publish*)",
+      "Bash(*DROP DATABASE*)",
+      "Bash(*DROP TABLE*)",
+      "Bash(eval *)"
     ]
   },
   "hooks": {
@@ -76,7 +93,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "",
         "hooks": [
           {
             "type": "command",

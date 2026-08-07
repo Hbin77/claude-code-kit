@@ -1,3 +1,8 @@
+---
+name: code-smells
+description: Analyze code for smells, anti-patterns, and refactoring opportunities. Read-only analysis, no code changes.
+---
+
 # Code Smells Detection Skill
 
 Analyze code for smells, anti-patterns, and refactoring opportunities. Read-only analysis — no code changes.

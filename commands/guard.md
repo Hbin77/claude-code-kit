@@ -31,7 +31,7 @@ When $ARGUMENTS contains both a path and "careful":
 
 Print confirmation:
 ```
-🛡️ Guard Mode Activated
+Guard Mode Activated
 ├─ Scope: [restricted path or "all files"]
 ├─ Mode: [freeze / careful / full]
 └─ To deactivate: tell me "guard off"
@@ -48,7 +48,7 @@ Before every Edit/Write/Bash operation, check:
 
 When the user says "guard off" or "가드 해제":
 ```
-🛡️ Guard Mode Deactivated
+Guard Mode Deactivated
 └─ All restrictions removed
 ```
 
