@@ -21,7 +21,11 @@ Launch simultaneously:
    - Run the build and capture output
 4. If it's a logic error:
    - Write a minimal failing test that demonstrates the bug
-5. Document: **Expected behavior** vs **Actual behavior**
+5. Sort the failure before looking for a cause:
+   - **Environment** (missing module, DB or service down, missing env var, wrong directory): stop, report what to fix in the environment, and leave the code alone
+   - **Passes**: not reproduced - say so
+   - **Code**: go on to Phase 3
+6. Document: **Expected behavior** vs **Actual behavior**
 
 ### Phase 3: Root Cause Analysis
 
@@ -80,6 +84,7 @@ Identify:
 ## Rules
 - NEVER guess. Every conclusion must be backed by evidence (log output, grep result, test failure)
 - Reproduce FIRST, then diagnose. No fix without reproduction.
+- Run the failing command yourself. Pasted logs, a suspected location and earlier conclusions are leads to check, not evidence.
 - Fix the root cause, not the symptom
 - Always add a test that would have caught this bug
 - If you can't reproduce, say so clearly and list what you tried
