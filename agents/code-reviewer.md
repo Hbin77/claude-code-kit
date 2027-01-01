@@ -28,6 +28,8 @@ For anything deeper (auth flows, access control/IDOR, dependency CVEs, CORS/head
 - [ ] No code duplication
 - [ ] Clear naming conventions
 - [ ] Proper error handling (no swallowed errors)
+- [ ] No failure shown as success (ignored return values, missing settings, or unimplemented stubs that still report, log or display success)
+- [ ] Tests assert what the requirement or official docs say, not just what the code returns now
 - [ ] No unused imports or dead code
 
 ### Performance
